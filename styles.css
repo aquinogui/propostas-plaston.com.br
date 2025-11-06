@@ -1,0 +1,255 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 15 23 42;
+    --primary: 239 68 68;
+    --primary-dark: 220 38 38;
+    --secondary: 59 130 246;
+    --accent: 100 116 139;
+    --muted: 107 114 128;
+    --accent-light: 226 232 240;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-plus-jakarta {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+@layer components {
+  .bg-background {
+    @apply bg-white;
+  }
+
+  .text-foreground {
+    @apply text-slate-900;
+  }
+
+  .text-muted {
+    @apply text-slate-600;
+  }
+
+  .bg-primary {
+    @apply bg-red-500;
+  }
+
+  .bg-primary-dark {
+    @apply bg-red-600;
+  }
+
+  .text-primary {
+    @apply text-red-500;
+  }
+
+  .primary-dark {
+    @apply text-red-600;
+  }
+
+  .border-accent {
+    @apply border-slate-200;
+  }
+
+  .bg-accent {
+    @apply bg-slate-100;
+  }
+
+  .bg-accent-light {
+    @apply bg-slate-100;
+  }
+
+  /* Animações e estilos melhorados para hero escuro */
+  .nav-animate {
+    animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .fade-in {
+    animation-delay: 0s;
+  }
+
+  .fade-in:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .product-card {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+
+  .product-card:hover {
+    @apply transform -translate-y-1 shadow-lg;
+  }
+
+  .benefit-item {
+    @apply transition-all duration-300;
+  }
+
+  .benefit-item:hover {
+    @apply transform translate-x-1;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-500;
+  }
+
+  .hover-lift:hover {
+    @apply transform -translate-y-4 shadow-2xl;
+  }
+
+  .stat-card {
+    @apply transition-all duration-300;
+  }
+
+  .stat-card:hover {
+    @apply text-red-400;
+  }
+
+  .slide-in-left {
+    animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer utilities {
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+/* Scrollbar com cores coordenadas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(239 68 68);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(220 38 38);
+}
+
+/* Inputs com melhor foco e contraste */
+input,
+select,
+textarea {
+  @apply transition-all duration-300;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  @apply shadow-lg shadow-red-500/10 border-red-500;
+}
+
+a,
+button {
+  @apply transition-all duration-300;
+}
+
+#mobileMenuBg {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Responsividade melhorada para mobile */
+@media (max-width: 768px) {
+  .font-plus-jakarta {
+    @apply font-bold;
+  }
+
+  h1 {
+    @apply text-3xl leading-tight;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+
+  section {
+    @apply py-16;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-xl;
+  }
+
+  .hidden.lg\:block {
+    @apply hidden;
+  }
+}
